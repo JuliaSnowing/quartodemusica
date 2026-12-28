@@ -456,7 +456,7 @@ function nota(cx0,m,cor){ const p=passoE4(m), y=102-p*5; x.strokeStyle=LINE; x.l
   if(p<4){ x.moveTo(cx0+6,y-1); x.lineTo(cx0+6,y-30); } else { x.moveTo(cx0-6,y+1); x.lineTo(cx0-6,y+30); } x.stroke();
   if(BLACK(m)) txt("♯",cx0-10,y+5,14,cor,null,"right"); }
 /* aviso de entrada depois de uma pausa da linha: "entra em N s", 3, 2, 1, Entra! */
-function entrada(L,p,y){ let fim=-99; for(const n of L){ if(n.a-fim>=2.5&&p<n.a+.6&&(p>=fim||fim<0)){ const falta=n.a-p, px=PX(); if(fim<0&&n.a===0) return;
+function entrada(L,p,y){ const A=window.mpAlvo; if(A!=null){ const f=A-p; if(f<=3.99&&f>-.6) txt(f>.05?String(Math.ceil(f-.05)):"Entra!",PX()/2,y+14,f>.05?52:22,INK,"#fff8e6"); return; } let fim=-99; for(const n of L){ if(n.a-fim>=2.5&&p<n.a+.6&&(p>=fim||fim<0)){ const falta=n.a-p, px=PX(); if(fim<0&&n.a===0) return;
         if(falta>3){ x.fillStyle="rgba(255,248,230,.96)"; x.strokeStyle=GOLD; x.lineWidth=1.5; const s="entra em "+Math.ceil(falta*spu())+" s"; x.font="bold 13px Georgia"; const w=x.measureText(s).width+20; caixa(px+14,y-17,w,26,13); txt(s,px+14+w/2,y,13,INK); }
         else txt(falta>.05?String(Math.ceil(falta-.05)):"Entra!",px/2,y+14,falta>.05?52:22,INK,"#fff8e6");
         return; } fim=Math.max(fim,n.b); if(n.a>p+400) return; } }
@@ -527,7 +527,7 @@ function palcoEgg(p){ const px=PX(), L=M.N.egg, E=1.5, X=t=>px+(t-p)*PPB*E;
   for(const n of L){ const a=X(n.a); if(a>W+40||a<-40) continue; const forte=n.v>.4, ativo=p>=n.a&&p<n.b;
     const r=forte?28:21, i=ativo?IMG.eOn:forte?IMG.eStrong:IMG.eSoft;
     if(ok(i)){ const h=2*r, w=h*i.naturalWidth/i.naturalHeight; x.drawImage(i,a-w/2,48-h/2,w,h); } else ovo(a,48,r,ativo?C_OK:forte?C_LO:"#e6d3a3");
-    txt(n.m?"←":"→",a,102,28,INK,"#fff8e6"); }
+    const k=L.indexOf(n), esq=k%2===1, perto=Math.min(k>0?n.a-L[k-1].a:9,k<L.length-1?L[k+1].a-n.a:9)*PPB*E, largo=perto>=96; txt(forte?"FORTE":"fraco",a,16,forte?15:13,forte?"#a3341c":INK,"#fff8e6"); txt(largo?(esq?"← esquerda":"direita →"):(esq?"←":"→"),a,largo?101:95,largo?17:22,INK,"#fff8e6"); if(!largo) txt(esq?"esq.":"dir.",a,110,11,INK,"#fff8e6"); }
   linhaAgora(8,108); entrada(L,p,52); }
 
 /* ===== kalimba e lira: as notas caem na lâmina ou na corda ===== */
